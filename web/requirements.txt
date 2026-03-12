@@ -1,0 +1,5 @@
+flask>=3.0
+flask-sqlalchemy>=3.1
+flask-login>=0.6
+flask-wtf>=1.2
+werkzeug>=3.0

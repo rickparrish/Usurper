@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title_suffix %} - Rankings{% endblock %}
+{% block content %}
+<div class="panel">
+    <div class="panel-header">Top Adventurers</div>
+    <div class="panel-body">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Race</th>
+                    <th>Class</th>
+                    <th>Level</th>
+                    <th>XP</th>
+                    <th>Kills</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in players %}
+                <tr{% if player and p.id == player.id %} style="background: rgba(255, 215, 0, 0.05);"{% endif %}>
+                    <td>{{ loop.index }}</td>
+                    <td class="text-gold">{{ p.name }}</td>
+                    <td>{{ p.race }}</td>
+                    <td>{{ p.player_class }}</td>
+                    <td>{{ p.level }}</td>
+                    <td>{{ p.experience }}</td>
+                    <td>{{ p.monster_kills }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="text-center mt-1">
+    <a href="{{ url_for('main_menu') }}" class="btn">Back to Town</a>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title_suffix %} - {{ town_name }}{% endblock %}
+{% block content %}
+<div class="panel">
+    <div class="panel-header">Welcome to {{ town_name }}, {{ player.name }}</div>
+    <div class="panel-body">
+        <p class="text-secondary">
+            Level {{ player.level }} {{ player.race }} {{ player.player_class }}
+            &mdash;
+            <span class="alignment-{% if player.chivalry > player.darkness %}good{% elif player.darkness > player.chivalry %}evil{% else %}neutral{% endif %}">
+                {{ player.alignment_string() }}
+            </span>
+            {% if player.can_level_up() %}
+            &mdash; <span class="text-gold">{{ '(you are eligible for a level raise!)' }}</span>
+            {% endif %}
+        </p>
+
+        <div class="menu-grid">
+            <a href="{{ url_for('status') }}" class="menu-item">
+                <span class="icon text-gold">&#9733;</span>
+                <span class="label">Status</span>
+                <span class="sublabel">View your character</span>
+            </a>
+            <a href="{{ url_for('dungeon') }}" class="menu-item">
+                <span class="icon text-red">&#9876;</span>
+                <span class="label">Dungeons</span>
+                <span class="sublabel">{{ player.fights_remaining }} fights left</span>
+            </a>
+            <a href="{{ url_for('inventory') }}" class="menu-item">
+                <span class="icon text-blue">&#9883;</span>
+                <span class="label">Inventory</span>
+                <span class="sublabel">Equipment & items</span>
+            </a>
+            <a href="{{ url_for('weapon_shop') }}" class="menu-item">
+                <span class="icon text-secondary">&#9874;</span>
+                <span class="label">Weapon Shop</span>
+                <span class="sublabel">Buy weapons</span>
+            </a>
+            <a href="{{ url_for('armor_shop') }}" class="menu-item">
+                <span class="icon text-secondary">&#9781;</span>
+                <span class="label">Armor Shop</span>
+                <span class="sublabel">Buy armor</span>
+            </a>
+            <a href="{{ url_for('magic_shop') }}" class="menu-item">
+                <span class="icon text-blue">&#10023;</span>
+                <span class="label">Magic Shop</span>
+                <span class="sublabel">Spells & enchantments</span>
+            </a>
+            <a href="{{ url_for('bank') }}" class="menu-item">
+                <span class="icon text-gold">&#9878;</span>
+                <span class="label">Bank</span>
+                <span class="sublabel">{{ player.bank_gold }}g saved</span>
+            </a>
+            <a href="{{ url_for('inn') }}" class="menu-item">
+                <span class="icon text-green">&#9752;</span>
+                <span class="label">Inn</span>
+                <span class="sublabel">Rest & recover</span>
+            </a>
+            <a href="{{ url_for('level_master') }}" class="menu-item">
+                <span class="icon text-gold">&#10026;</span>
+                <span class="label">Level Master</span>
+                <span class="sublabel">{% if player.can_level_up() %}Ready to train!{% else %}Train to level up{% endif %}</span>
+            </a>
+            <a href="{{ url_for('rankings') }}" class="menu-item">
+                <span class="icon text-gold">&#9813;</span>
+                <span class="label">Rankings</span>
+                <span class="sublabel">Top adventurers</span>
+            </a>
+            <a href="{{ url_for('player_list') }}" class="menu-item">
+                <span class="icon text-secondary">&#9824;</span>
+                <span class="label">Players</span>
+                <span class="sublabel">List characters</span>
+            </a>
+            <a href="{{ url_for('mail_inbox') }}" class="menu-item">
+                <span class="icon text-blue">&#9993;</span>
+                <span class="label">Mail{% if unread_mail > 0 %}<span class="badge">{{ unread_mail }}</span>{% endif %}</span>
+                <span class="sublabel">Messages</span>
+            </a>
+            <a href="{{ url_for('news') }}" class="menu-item">
+                <span class="icon text-secondary">&#9998;</span>
+                <span class="label">News</span>
+                <span class="sublabel">Recent events</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if recent_news %}
+<div class="panel">
+    <div class="panel-header">Latest News</div>
+    <div class="panel-body">
+        {% for entry in recent_news %}
+        <div class="news-entry">
+            <span class="category">{{ entry.category }}</span>
+            {{ entry.message }}
+            <span class="timestamp">{{ entry.created_at.strftime('%H:%M') }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
